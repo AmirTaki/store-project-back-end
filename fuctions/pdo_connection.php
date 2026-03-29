@@ -31,3 +31,36 @@ function connectDataBase($dbName){
         return "warning: ".$error->getMessage();
     }
 }
+
+//  Creating the users table
+function createdUserTable($dbName) {
+    try{
+        $connection = connectDataBase($dbName);
+        $sql = "CREATE TABLE `users` (
+            `id` int(3) NOT NULL AUTO_INCREMENT PRIMARY KEY,  
+            `name` varchar(130) ,
+            `email` varchar(200) UNIQUE, 
+            `status` TINYINT NOT NULL DEFAULT 0 ,  
+            `password` varchar(130),
+            `created_at` DATETIME
+        )";
+        $connection->exec($sql);
+    }
+    catch(PDOException $error){
+        return "warning : " . $error->getMessage();
+    }
+}
+
+// register To User Table
+function RegisterUser ($name, $email, $password, $dbName, $table) {
+    try{
+        $connection = connectDataBase($dbName);
+        $sql = "INSERT INTO $table SET name = ?, email = ?, password = ?, created_at = NOW();";
+        $statment = $connection->prepare($sql);
+        $statment->execute([$name, $email, $password]);
+    }
+    catch(PDOException $error){
+        return "warning : " . $error->getMessage();
+    }
+}
+
