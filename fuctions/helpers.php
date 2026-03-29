@@ -1,8 +1,7 @@
 <?php 
 
 // address localhost
-
-$address = 'http://localhost/Store project';
+$address = 'http://localhost/Store_project';
 define("BASE_URL", $address);
 
 
