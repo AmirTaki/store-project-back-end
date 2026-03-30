@@ -4,6 +4,8 @@
 $address = 'http://localhost/Store_project';
 define("BASE_URL", $address);
 
+//database name
+$dataBase = 'reactCombination';
 
 // redirect
 function redirect ($url){

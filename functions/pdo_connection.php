@@ -64,3 +64,11 @@ function RegisterUser ($name, $email, $password, $dbName, $table) {
     }
 }
 
+// read table in database
+function readTable ($dbName, $query, $single = true, $execute = null){
+    $pdo = connectDataBase($dbName);
+    $statment = $pdo->prepare($query);
+    $execute = null ? $statment->execute() : $statment->execute($execute);
+    $reading  = $single ? $statment->fetch() : $statment->fetchAll();
+    return $reading;
+}
