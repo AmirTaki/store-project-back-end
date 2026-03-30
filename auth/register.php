@@ -8,7 +8,7 @@
     $method = $_SERVER['REQUEST_METHOD'];
     switch($method){
         case "POST":
-            createdUserTable($dataBase); 
+            createdUserTable($DBName); 
             $user = json_decode(file_get_contents("php://input"));
 
             if(
@@ -17,8 +17,21 @@
                 isset($user->password) and preg_match('/^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/', $user->password) and
                 isset($user->repPassowrd) and ($user->password === $user->repPassowrd)
             ){
-                print_r($user);
-                break;
+
+                // check account 
+                $readAccount = readTable ($DBName, "SELECT * FROM users WHERE email = ?", $single = true, $execute = [$user->email]);
+                
+                if(!$readAccount){
+                    $passwordHash =  password_hash($user->password, PASSWORD_DEFAULT);
+                    $response =  RegisterUser ($user->username, $user->email, $passwordHash, $DBName, "users");
+                    echo json_encode($response);
+                    break;
+                }
+                else {
+                    http_response_code(500); // email repeat
+                    echo json_encode(["message" => "Invalid data"]);
+                    exit();  
+                }
             }
             else {
                 http_response_code(422); // Unprocessable Entity
