@@ -24,18 +24,18 @@
                 if(!$readAccount){
                     $passwordHash =  password_hash($user->password, PASSWORD_DEFAULT);
                     $response =  RegisterUser ($user->username, $user->email, $passwordHash, $DBName, "users");
-                    echo json_encode($response);
+                    echo json_encode(["message" => "succsifull"]);
                     break;
                 }
                 else {
                     http_response_code(500); // email repeat
-                    echo json_encode(["message" => "Invalid data"]);
+                    echo json_encode(["message" => "email reapeat !"]);
                     exit();  
                 }
             }
             else {
                 http_response_code(422); // Unprocessable Entity
-                echo json_encode(["message" => "Invalid data"]);
+                echo json_encode(["message" => "email & password & username is required!"]);
                 exit();
             }
         }
