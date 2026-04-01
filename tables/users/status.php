@@ -1,28 +1,31 @@
 <?php 
     require_once "../../functions/pdo_connection.php";
-    require_once "../../functions/configEdit.php";
+    require_once "../../functions/config.php";
     require_once "../../functions/check_session.php";
 
 
     $method = $_SERVER['REQUEST_METHOD'];
 
-    switch($method){
-        case "POST":
-      
-            $input = json_decode(file_get_contents("php://input"));
-            $user = readTable ($DBName, 'SELECT * FROM users WHERE id = ?', $single = true, $execute = [$input->id]);
-            if($user){
-                $status = $user->status == 10 ? 0 : 10;
-                operationsDatabase($DBName, "UPDATE users SET status = ? WHERE id = ? ", [$status, $input->id]);
+       switch($method){
+        case "GET":
+            $path = explode('/', $_SERVER['REQUEST_URI']);
+            // break;
+            if(isset($path[6]) && is_numeric($path[6])){
+                $user = readTable ($DBName, 'SELECT * FROM users WHERE id = ?', $single = true, $execute = [$path[6]]);
+
+                if($user){
+                
+                    $status =  ($user->status == 10) ? 0 : 10;
+                    operationsDatabase($DBName, "UPDATE users SET status = ? WHERE id = ? ", [$status, $path[6]]);
+                
+                    // reading
+                    $users = readTable ($DBName, "SELECT * from users", $single = false, $execute = null);
+                    echo json_encode($users);
+                    break;
+                }
                 break;
             }
-            else {
-                http_response_code(150); // Unprocessable Entity
-                echo json_encode(["message" => "not found user account"]);
-                exit();
-            }
-        break;
-    }
+       }
 
 
 ?>
