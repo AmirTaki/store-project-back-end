@@ -9,22 +9,31 @@
        switch($method){
         case "GET":
             $path = explode('/', $_SERVER['REQUEST_URI']);
-            // break;
+
             if(isset($path[6]) && is_numeric($path[6])){
+            
+                // read user in dataBase
                 $user = readTable ($DBName, 'SELECT * FROM users WHERE id = ?', $single = true, $execute = [$path[6]]);
 
                 if($user){
                 
+                    // operations status users in data base
                     $status =  ($user->status == 10) ? 0 : 10;
                     operationsDatabase($DBName, "UPDATE users SET status = ? WHERE id = ? ", [$status, $path[6]]);
                 
-                    // reading
+                    // reading all database
                     $users = readTable ($DBName, "SELECT * from users", $single = false, $execute = null);
                     echo json_encode($users);
                     break;
                 }
                 break;
             }
+            else {
+                http_response_code(150); // Unprocessable Entity
+                echo json_encode(["message" => "not found user account"]);
+                exit();
+            }
+            
        }
 
 
