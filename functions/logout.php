@@ -2,19 +2,33 @@
     require_once "config.php";
     require_once "middleware.php";
 
-    $method = $_SERVER['REQUEST_METHOD'];
-    switch($method){
-        case "GET":
-            // checkAuthentication();
+    checkAuthentication();
 
-            if (session_status() === PHP_SESSION_ACTIVE) {
-                $_SESSION = [];
-                session_destroy();
-            }
 
-            echo json_encode([
-                "status" => "logged out"
-            ]);
-    }
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        $_SESSION = [];
+            session_destroy();
+        }
+
+        echo json_encode([
+            "status" => "logged out"
+        ]);
+
+
+        
+    // $method = $_SERVER['REQUEST_METHOD'];
+    // switch($method){
+    //     case "GET":
+    //         // checkAuthentication();
+
+    //         if (session_status() === PHP_SESSION_ACTIVE) {
+    //             $_SESSION = [];
+    //             session_destroy();
+    //         }
+
+    //         echo json_encode([
+    //             "status" => "logged out"
+    //         ]);
+    // }
 
 ?>

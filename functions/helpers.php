@@ -1,7 +1,7 @@
 <?php 
 
 // address localhost
-$address = 'http://localhost/Store_project';
+$address = "http://localhost/Store_project/";
 define("BASE_URL", $address);
 
 //database name
@@ -9,7 +9,7 @@ $DBName = 'reactCombination';
 
 // redirect
 function redirect ($url){
-    header('Loaction:'. trim(BASE_URL,'/ '). '/'. trim($url, '/ '));
+    header('Location:'. trim(BASE_URL,'/ '). '/' . trim($url, '/ '));
     exit;
 }
 
