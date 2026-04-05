@@ -31,7 +31,7 @@
                             
                             // upadate username & password in dataBase
                             $response = operationsDatabase($DBName, "UPDATE users SET name = ?, password = ? WHERE id = ?", $execute = [$user->username, $passowrdHash, $path[6]]);
-                            echo json_encode(200);
+                            echo json_encode(["message" => "edit complete"]);
                             break;
                         }
                         else {
@@ -41,7 +41,7 @@
                
                                 // update username & email & password in dataBase 
                                 $response = operationsDatabase($DBName, "UPDATE users SET name = ?, email = ?, password = ? WHERE id = ?", $execute = [$user->username, $user->email, $passowrdHash, $path[6]]);
-                                echo json_encode(200);
+                                echo json_encode(["message" => "edit complete"]);
                                 break;
                             }
                             else {
@@ -71,7 +71,7 @@
                   
                         // update name in database
                         $response =  operationsDatabase($DBName, "UPDATE users SET name = ? WHERE email = ?", $execute = [$user->username, $user->email]);
-                        echo json_encode(200);
+                        echo json_encode(["message" => "edit complete"]);
                         break;
                     }
                     else {
@@ -81,7 +81,7 @@
                             
                             // update name & email in database 
                             $response  = operationsDatabase($DBName, 'UPDATE users SET name = ?, email = ? WHERE id = ?', $execute = [$user->username, $user->email, $path[6]]);
-                            echo json_encode(200);
+                            echo json_encode(["message" => "edit complete"]);
                             break;
                         }
                         else {

@@ -10,15 +10,16 @@
     require_once "..//functions//pdo_connection.php";
     require_once "..//functions//config.php";
     
+    if(isset($_SESSION['user'])){
+        unset($_SESSION['user']);
+    }
     
     $method = $_SERVER['REQUEST_METHOD'];
 
     switch($method){
         case "POST":
 
-            if(isset($_SESSION['user'])){
-                unset($_SESSION['user']);
-            }
+           
 
             $user = json_decode(file_get_contents("php://input"));
 
