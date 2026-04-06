@@ -19,13 +19,13 @@
                     break;
                 }   
                 else {
-                    http_response_code(409); // email repeat
+                    http_response_code(409); // title repeat
                     echo json_encode(["message" => "title repeat!!"]);
                     exit();
                 }  
             }
             else {
-                http_response_code(400); // email repeat
+                http_response_code(400); // title repeat
                 echo json_encode(["message" => "title is not empty!!"]);
                 exit();
             }

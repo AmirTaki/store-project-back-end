@@ -11,16 +11,17 @@
                     "loggedIn" => true,
                     "user" => $_SESSION['user'] 
                 ]);
+                break;
             }
             else {
-                http_response_code(403);
+                http_response_code(405);
                 echo json_encode([
                     "loggedIn" => false
                 ]);
                 redirect('/');
                 exit();
+                break;
             }
-            break;
     }
     
 
