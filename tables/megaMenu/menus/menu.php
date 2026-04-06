@@ -4,7 +4,7 @@
     require_once "../../../functions/config.php";
     require_once "../../../functions/middleware.php";
 
-    checkAuthentication();    
+    // checkAuthentication();    
 
     $method = $_SERVER['REQUEST_METHOD'];
         switch($method){
