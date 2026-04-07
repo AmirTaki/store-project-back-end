@@ -20,6 +20,12 @@
                     echo json_encode($users);
                     break;
                 }
+
+            case "POST":
+                $requset = json_decode(file_get_contents('php://input'));
+                $user =  readTable ($DBName, 'SELECT * FROM menulist WHERE title = ? ', $single = false, $execute = [$requset->title]);
+                echo json_encode($user);    
+                break;
         }    
 
 
