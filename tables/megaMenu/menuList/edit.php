@@ -27,7 +27,7 @@
                         }
                         else {
                             // check repeat title & list
-                            $itemRepeat =  readTable ($DBName, "SELECT * FROm menulist WHERE title  = ? and list = ?", $single = true, $execute = [$item->title, $item->list]);
+                            $itemRepeat =  readTable ($DBName, "SELECT * FROM menulist WHERE title  = ? and list = ?", $single = true, $execute = [$item->title, $item->list]);
                             if(!$itemRepeat){
 
                                 // update item list & title to database
