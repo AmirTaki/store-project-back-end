@@ -11,7 +11,7 @@
     switch($method){
         case "POST" :
             if(
-                isset($_FILES['image']) && $_FILES['image']['name'] !== "" and
+                isset($_FILES['image']) && $_FILES['image']['name'] !== "" && $_FILES['image']['error'] == 0 and
                 isset($_POST['title']) && $_POST['title'] !== "" and 
                 isset($_POST['body']) &&  $_POST['body'] !== "" and
                 isset($_POST['list']) && $_POST['list'] !== ""
