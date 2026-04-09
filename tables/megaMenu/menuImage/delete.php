@@ -19,13 +19,13 @@
                 if($read){
                 
                     // delete files image
-                    deleteFiles
-
+                    deleteFiles($read->image);
+                    
                     // operations users in dataBase
-                    $response = operationsDatabase($DBName, "DELETE FROM menucategory WHERE id = ?", $execute = [$path[7]]);
+                    $response = operationsDatabase($DBName, "DELETE FROM menuImage WHERE id = ?", $execute = [$path[7]]);
             
                     // reading all database
-                    $users = readTable ($DBName, "SELECT * from menucategory", $single = false, $execute = null);
+                    $users = readTable ($DBName, "SELECT * from menuImage", $single = false, $execute = null);
                     echo json_encode($users);
                     break;
                 }
