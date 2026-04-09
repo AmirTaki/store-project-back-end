@@ -29,7 +29,19 @@
                         if($checkImage){
                             
                             // upload image
-                            
+                            $path =  uploadImageMultipart('image', "/back-end/tables/megaMenu/menuImage/uploadImage/");
+                            if($path){
+
+                                // create to database
+                                $response = operationsDatabase($DBName, "INSERT INTO menuImage SET title = ?, list = ?, body = ?, image = ?, created_at = NOW();", $execute = [$_POST['title'], $_POST['list'],  $_POST['body'], $path]);
+                                echo json_encode(true);
+                                break;
+                            }
+                            else {
+                                http_response_code(404); 
+                                echo json_encode(["message" => "warning ??? not upload image"]);
+                                exit();    
+                            }
                         }
                         else {
                             http_response_code(405); 
