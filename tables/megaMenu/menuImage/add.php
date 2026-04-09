@@ -25,13 +25,11 @@
                     if($checkTitle){
 
                         // check security image 
-                        $checkImage = checkImageMultipart('image')
+                        $checkImage = checkImageMultipart('image');
                         if($checkImage){
-                            print_r($_POST['title']);
-                            print_r($_POST['list']);
-                            print_r($_POST['body']);
-                            print_r($_FILES['image']);
-                            break;  
+                            
+                            // upload image
+                            
                         }
                         else {
                             http_response_code(405); 
