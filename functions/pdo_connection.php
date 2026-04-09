@@ -103,3 +103,13 @@ function uploadImageMultipart ($image, $path){
     
     return $image_upload ? $path . $filename : false;
 }
+
+
+// delete image files 
+function deleteFiles ($path){
+    $basePath = dirname(dirname(__DIR__)); 
+    if (file_exists($basePath  . $path)){
+        unlink ($basePath  . $path);
+    }
+}   
+
